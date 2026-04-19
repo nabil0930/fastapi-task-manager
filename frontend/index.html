@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <div id="auth-view" class="glass-card">
+            <h2 id="auth-title">Login</h2>
+            <div id="auth-error" class="error-message hidden"></div>
+            
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" id="auth-submit">Sign In</button>
+            </form>
+            <div style="text-align: center; margin-top: 16px;">
+                <button type="button" id="toggle-auth" class="btn-secondary">Need an account? Register</button>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="hidden">
+            <div class="header-actions">
+                <h2>My Tasks</h2>
+                <button id="logout-btn">Logout</button>
+            </div>
+            
+            <div class="glass-card" style="margin-bottom: 24px;">
+                <h3>Create New Task</h3>
+                <div id="task-error" class="error-message hidden"></div>
+                <form id="task-form">
+                    <div class="form-group">
+                        <input type="text" id="task-title" required placeholder="Task Title">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="task-desc" placeholder="Task Description (Optional)" rows="2"></textarea>
+                    </div>
+                    <button type="submit">Add Task</button>
+                </form>
+            </div>
+
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+            </div>
+
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be injected here JS -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
